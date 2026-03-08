@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+sidecar.log
+.idea/
+.vscode/
+
+# Static folder doesn't need to be committed if it only holds dynamically generated charts
+static/
