@@ -19,6 +19,7 @@ class PricingAgent:
     def __init__(self):
         self.llm = get_llm()
         self.tools = [get_route_pricing]
+        self.llm_with_tools = self.llm.bind_tools(self.tools)
         self.system_prompt = """你是一个专业的物流计价策略专家（Pricing Strategist）。
 当用户询问某条航线的价格时：
 1. 请必须使用 `get_route_pricing` 工具来获取内部成本和同行价格数据。

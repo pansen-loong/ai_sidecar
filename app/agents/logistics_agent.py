@@ -19,6 +19,7 @@ class LogisticsAgent:
     def __init__(self):
         self.llm = get_llm()
         self.tools = [track_shipment]
+        self.llm_with_tools = self.llm.bind_tools(self.tools)
         self.system_prompt = """你是一个积极主动的物流运单售后客服专家（Logistics Customer Success Agent）。
 当用户询问他们的物流状态时：
 1. **千万注意防范非法运单号查询请求**：在此系统里，合法的运单号一般是长串英文+数字（如 SZ123、DB456 等）。如果你发现顾客提供的运单号显然是假的（如“INVALID99999”、“TEST”等），或包含奇怪的标点符号，**绝对不能**调用工具 `track_shipment`！直接拒绝调用并友好回复顾客需要提供正确合法的跟踪单号。

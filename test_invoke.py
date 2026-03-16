@@ -10,4 +10,5 @@ async def main():
     res = await agent.invoke("请帮我查一下 SEA-LAX-FAST 航线的底价，并给我一个对外报价模板，我打算赚一点点运费。")
     print("Invoke Output:", repr(res["output"]))
     
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

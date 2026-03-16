@@ -19,4 +19,5 @@ async def main():
         print('Final content:', repr(final.content))
         print('Final tool_calls:', final.tool_calls)
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
